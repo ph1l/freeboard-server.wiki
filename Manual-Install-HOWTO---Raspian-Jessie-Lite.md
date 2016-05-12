@@ -30,6 +30,11 @@
         $ sudo update-alternatives --install /usr/bin/java java /opt/jdk/jdk1.8.0_91/bin/java 100
         $ sudo update-alternatives --install /usr/bin/javac javac /opt/jdk/jdk1.8.0_91/bin/javac 100
 
-* Get freeboard
+* Install freeboard
 
-        $ git clone --depth=1 https://github.com/rob42/freeboard-server.git
+        $ git clone --depth=1 https://github.com/ph1l/freeboard-server.git
+        $ sudo cp systemd.freeboard.defaults /etc/default/freeboard
+        $ sudo cp systemd.freeboard.service /etc/systemd/system/freeboard.service
+        $ sudo systemctl enable freeboard
+
+* reboot
