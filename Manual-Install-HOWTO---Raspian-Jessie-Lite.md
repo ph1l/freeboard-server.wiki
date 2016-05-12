@@ -22,8 +22,6 @@
 
 * Manually installing Oracle Java
 
-        $ sudo apt-get update
-        $ sudo apt-get install java-package
         $ wget --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u91-b14/jdk-8u91-linux-arm32-vfp-hflt.tar.gz
         $ sodo mkdir /opt/jdk
         $ sudo tar -C /opt/jdk -zxvf jdk-8u91-linux-arm32-vfp-hflt.tar.gz
@@ -32,8 +30,10 @@
 
 * Install freeboard
 
-        $ git clone --depth=1 https://github.com/ph1l/freeboard-server.git
-        $ sudo cp systemd.freeboard.defaults /etc/default/freeboard
+        $ sudo apt-get update
+        $ sudo apt-get install git
+        $ git clone --branch raspian_jessie --depth=1 https://github.com/ph1l/freeboard-server.git
+        $ sudo cp systemd.freeboard.environment /etc/default/freeboard
         $ sudo cp systemd.freeboard.service /etc/systemd/system/freeboard.service
         $ sudo systemctl enable freeboard
 
